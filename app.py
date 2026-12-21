@@ -20,6 +20,56 @@ st.markdown("""
 st.title("🛡️ SentinelAI — AI-Powered Hybrid Intrusion Detection")
 st.caption("Network anomaly detection + host-log threat indicators | Portfolio MVP")
 
+st.components.v1.html("""
+<div class="sentinel-hero">
+  <div class="hero-grid">
+    <div class="shield-wrap"><div class="shield">⬡<span>✓</span></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div></div>
+    <div class="hero-copy"><div class="eyebrow"><i></i> SENTINELAI // DEFENSE GRID ONLINE</div><h2>Threats don't <em>hide</em> here.</h2><p>AI-assisted network intelligence · Host telemetry · Real-time visual monitoring</p><div class="hero-tags"><b>● ENGINE ACTIVE</b><b>● SENSOR READY</b><b>● ANALYTICS LIVE</b></div></div>
+    <div class="globe-panel"><canvas id="sentinel-globe" aria-label="Animated network globe"></canvas><div class="globe-label">GLOBAL NETWORK MAP <small>SIMULATED VISUALIZATION</small></div></div>
+  </div>
+  <div class="terminal"><div class="terminal-head"><span>●</span><span>●</span><span>●</span><label>sentinel@security-core:~</label><b>LIVE FEED</b></div><div id="sentinel-log" class="terminal-body" aria-live="polite"></div></div>
+</div>
+<style>
+.sentinel-hero{font-family:Inter,system-ui,sans-serif;color:#e5f2ff;background:radial-gradient(ellipse at 75% 15%,#12345a 0%,#0b1629 38%,#080f1c 100%);border:1px solid #1c4260;border-radius:18px;padding:22px;margin:8px 0 25px;overflow:hidden;position:relative}
+.sentinel-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#2b63801a 1px,transparent 1px),linear-gradient(90deg,#2b63801a 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:145px minmax(220px,1fr) 210px;gap:22px;align-items:center;min-height:190px}
+.shield-wrap{height:155px;display:grid;place-items:center;position:relative;perspective:500px}
+.shield{width:88px;height:105px;display:grid;place-items:center;position:relative;font-size:76px;color:#49d9ff;text-shadow:0 0 18px #20baff;transform:rotateY(-18deg);animation:shieldFloat 4s ease-in-out infinite}
+.shield span{position:absolute;font-size:29px;color:#b6fff1;text-shadow:0 0 15px #28ffc5}
+.orbit{position:absolute;border:1px solid #39c9ff70;border-radius:50%;width:130px;height:48px;transform:rotate(-28deg);animation:orbit 7s linear infinite}
+.orbit-b{transform:rotate(55deg);width:145px;height:55px;animation-direction:reverse;border-color:#25f2b56b}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#62e8ff;font-weight:800}.eyebrow i{display:inline-block;width:7px;height:7px;background:#32f0a4;border-radius:50%;box-shadow:0 0 12px #32f0a4;margin-right:8px;animation:pulse 1.3s infinite}
+.hero-copy h2{font-size:clamp(25px,4vw,40px);line-height:1.08;margin:12px 0 8px;color:#f0f8ff;font-weight:850}.hero-copy h2 em{font-style:normal;color:#47d8ff;text-shadow:0 0 22px #0aa7e8}.hero-copy p{color:#9bb8d0;font-size:12px;margin:0 0 18px}
+.hero-tags{display:flex;gap:7px;flex-wrap:wrap}.hero-tags b{font-size:8px;letter-spacing:.8px;color:#7cf5c1;border:1px solid #278d7770;background:#0b3b354f;border-radius:20px;padding:6px 8px}
+.globe-panel{height:175px;position:relative;min-width:0}.globe-panel canvas{width:100%;height:100%;display:block}.globe-label{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:8px;letter-spacing:1.5px;color:#8bcce9}.globe-label small{display:block;color:#557d98;font-size:7px;margin-top:3px}
+.terminal{position:relative;margin-top:15px;border:1px solid #204660;border-radius:9px;background:#050b13d9;overflow:hidden}.terminal-head{height:29px;display:flex;align-items:center;gap:6px;padding:0 10px;background:#10243a;border-bottom:1px solid #204660}.terminal-head>span{font-size:9px;color:#4f91a8}.terminal-head label{font:10px ui-monospace,monospace;color:#8caec2;margin-left:8px}.terminal-head b{margin-left:auto;font:8px ui-monospace,monospace;color:#40e6a5;letter-spacing:1px}.terminal-body{height:78px;padding:9px 12px;overflow:hidden;font:10px/1.7 ui-monospace,monospace;color:#8bd9c0}.terminal-body div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.terminal-body span{color:#48baff;margin-right:7px}.terminal-body strong{color:#ffca72;font-weight:600}
+@keyframes shieldFloat{50%{transform:translateY(-7px) rotateY(18deg)}}@keyframes orbit{to{transform:rotate(332deg)}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px #32f0a4}}
+@media(max-width:650px){.hero-grid{grid-template-columns:90px 1fr;gap:12px}.shield-wrap{transform:scale(.75)}.globe-panel{grid-column:1/-1;height:135px}.hero-copy p{font-size:11px}.hero-tags b{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.shield,.orbit,.eyebrow i{animation:none}}
+</style>
+<script>
+(function(){
+ const canvas=document.getElementById('sentinel-globe'),ctx=canvas.getContext('2d'),log=document.getElementById('sentinel-log');
+ if(!canvas||!ctx||!log)return;
+ const lines=['[MODEL] Isolation Forest inference engine initialized','[NETWORK] Traffic telemetry stream synchronized','[GUARD] Host-log signature rules loaded','[SCAN] Inspecting connection behavior','[AI] Anomaly scoring pipeline ready','[STATUS] Defensive monitoring interface active','[ALERT] Simulated suspicious flow isolated for review'];
+ let li=0;function addLine(){const d=document.createElement('div');d.innerHTML='<span>›</span>'+lines[li%lines.length].replace('ALERT','<strong>ALERT</strong>');log.appendChild(d);while(log.children.length>4)log.removeChild(log.firstChild);li++}for(let i=0;i<4;i++)addLine();setInterval(addLine,1900);
+ let w=0,h=0,angle=0,raf=0;function resize(){const r=canvas.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);const d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0)}
+ resize();if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);
+ function draw(){ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2-2,R=Math.min(w,h)*.39;const pts=[];
+ for(let lat=-60;lat<=60;lat+=30)for(let lon=0;lon<360;lon+=20){const a=lat*Math.PI/180,b=(lon+angle)*Math.PI/180;const x=cx+R*Math.cos(a)*Math.sin(b),y=cy+R*Math.sin(a),z=Math.cos(a)*Math.cos(b);pts.push({x,y,z})}
+ ctx.strokeStyle='rgba(57,204,255,.23)';ctx.lineWidth=.6;
+ for(let j=0;j<pts.length;j++){const p=pts[j];if(p.z<-.1)continue;for(let k=j+1;k<pts.length;k++){const q=pts[k];if(q.z<-.1)continue;const dx=p.x-q.x,dy=p.y-q.y;if(dx*dx+dy*dy<=(R*.42)**2){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}
+ ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle='rgba(58,204,255,.65)';ctx.lineWidth=1.2;ctx.stroke();
+ pts.forEach((p,i)=>{if(p.z>.1&&i%3===0){ctx.beginPath();ctx.arc(p.x,p.y,p.z>0.7?2:1,0,Math.PI*2);ctx.fillStyle=p.z>.7?'#9df8ff':'#37bde8';ctx.fill()}});
+ ctx.beginPath();ctx.ellipse(cx,cy,R*1.28,R*.32,-.35,0,Math.PI*2);ctx.strokeStyle='rgba(48,232,181,.65)';ctx.stroke();
+ angle+=.35;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(draw);else{angle=0}
+ }
+ draw();window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+})();
+</script>
+""", height=330, scrolling=False)
+
+
 HOST_PATTERNS = {
     "authentication_failure": (r"failed password|authentication failure|login failed|invalid user", 25, "Medium"),
     "privilege_escalation": (r"sudo|privilege escalation|administrator", 20, "High"),
